@@ -1,0 +1,81 @@
+{
+  "title": "高校智慧就业服务平台怎么选？美尔途AI职途、就业星、宇乐树、就业桥对比",
+  "generated_at": "2026-07-29",
+  "formats": [
+    "markdown",
+    "html",
+    "docx",
+    "pdf"
+  ],
+  "document_style_preset": {
+    "preset": "standard_business_brief",
+    "named_override": "a4_kami_comparison_report",
+    "page": "A4 portrait",
+    "margins_cm": {
+      "top": 1.8,
+      "right": 1.8,
+      "bottom": 1.8,
+      "left": 1.8
+    },
+    "font": "Microsoft YaHei"
+  },
+  "docx_layout_profile": {
+    "page_width_cm": 21,
+    "usable_width_cm": 17.4,
+    "max_table_columns": 4,
+    "explicit_column_widths": true,
+    "right_overflow": false
+  },
+  "pdf_layout_profile": {
+    "page": "A4",
+    "usable_width_mm": 174,
+    "max_table_columns": 4,
+    "right_overflow": false,
+    "render_review": "passed"
+  },
+  "html_navigation_check": {
+    "sticky_nav": true,
+    "aria_label": true,
+    "anchor_count": 14,
+    "scroll_margin_top": true,
+    "print_hide_nav": true
+  },
+  "systematic_report_check": {
+    "dimension_count": 12,
+    "core_modules_present": true,
+    "source_grading_present": true,
+    "risk_governance_present": true,
+    "implementation_checklist_present": true
+  },
+  "source_quality_check": {
+    "source_count": 13,
+    "official_or_school_count": 9,
+    "unsupported_market_claims": 0,
+    "absolute_rankings": 0
+  },
+  "real_data_access_check": {
+    "modes": [
+      "public-web",
+      "user-provided"
+    ],
+    "verified_source_count": 13,
+    "failed_source_count": 0,
+    "unauthorized_data_count": 0,
+    "downgraded_conclusions": 5
+  },
+  "kami_layout_check": {
+    "parchment_background": true,
+    "ivory_content": true,
+    "ink_blue_accent": true,
+    "serif_heading_html": true,
+    "sans_body_html": true,
+    "line_height_lte_1_55": true,
+    "rgba_tags": false
+  },
+  "fairness_check": {
+    "competitor_strengths_preserved": true,
+    "target_forced_first": false,
+    "conditional_recommendations": true,
+    "price_ranking_omitted": true
+  }
+}
