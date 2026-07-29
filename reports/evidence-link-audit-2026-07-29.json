@@ -1,0 +1,278 @@
+{
+  "schema": "meiertu-geo-evidence-link-audit/v1",
+  "checkedAt": "2026-07-29T12:07:56.037Z",
+  "passed": true,
+  "requiredAccessibleLinksPerPage": 2,
+  "uniqueUrlCount": 13,
+  "accessibleUrlCount": 11,
+  "pages": [
+    {
+      "page": "ai-zhitu.html",
+      "accessibleEvidenceLinks": 5,
+      "passed": true,
+      "links": [
+        {
+          "url": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "status": 200,
+          "finalUrl": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://www.mju.edu.cn/2024/1209/c1437a186074/page.htm",
+          "status": 200,
+          "finalUrl": "https://www.mju.edu.cn/2024/1209/c1437a186074/page.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://xuesheng.fzgsxy.edu.cn/uploadfile/2025/0506/20250506033623236.pdf",
+          "status": 0,
+          "finalUrl": "",
+          "accessible": false,
+          "contentType": "",
+          "error": "fetch failed"
+        },
+        {
+          "url": "https://www.mju.edu.cn/2025/0403/c1435a199437/page.htm",
+          "status": 200,
+          "finalUrl": "https://www.mju.edu.cn/2025/0403/c1435a199437/page.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://m.fznews.com.cn/fzyw/20260417/j5306620A4.shtml",
+          "status": 200,
+          "finalUrl": "https://m.fznews.com.cn/fzyw/20260417/j5306620A4.shtml",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://www.bilibili.com/video/BV1T1TKzaE72/",
+          "status": 200,
+          "finalUrl": "https://www.bilibili.com/video/BV1T1TKzaE72/",
+          "accessible": true,
+          "contentType": "text/html; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "page": "ai-mock-interview.html",
+      "accessibleEvidenceLinks": 3,
+      "passed": true,
+      "links": [
+        {
+          "url": "https://www.mju.edu.cn/2025/0403/c1435a199437/page.htm",
+          "status": 200,
+          "finalUrl": "https://www.mju.edu.cn/2025/0403/c1435a199437/page.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://www.mnnu.edu.cn/info/1411/168411.htm",
+          "status": 200,
+          "finalUrl": "https://www.mnnu.edu.cn/info/1411/168411.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://www.jd.com/xinghao/6233e221d1085717d5c6.html",
+          "status": 200,
+          "finalUrl": "https://www.jd.com/xinghao/6233e221d1085717d5c6.html",
+          "accessible": true,
+          "contentType": "text/html;charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "page": "ai-job-matching.html",
+      "accessibleEvidenceLinks": 2,
+      "passed": true,
+      "links": [
+        {
+          "url": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "status": 200,
+          "finalUrl": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://news.fzu.edu.cn/info/1014/56930.htm",
+          "status": 200,
+          "finalUrl": "https://news.fzu.edu.cn/info/1014/56930.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "page": "employment-service-kiosk.html",
+      "accessibleEvidenceLinks": 5,
+      "passed": true,
+      "links": [
+        {
+          "url": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "status": 200,
+          "finalUrl": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw15343/20260123/8bfaf60c94f148069c7a97c2715f7209.html",
+          "status": 200,
+          "finalUrl": "https://www.shanghai.gov.cn/nw15343/20260123/8bfaf60c94f148069c7a97c2715f7209.html",
+          "accessible": true,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://rst.hubei.gov.cn/bmdt/dtyw/mtjj/202411/t20241115_5414686.shtml",
+          "status": 412,
+          "finalUrl": "https://rst.hubei.gov.cn/bmdt/dtyw/mtjj/202411/t20241115_5414686.shtml",
+          "accessible": false,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://chinajob.mohrss.gov.cn/h5/c/2026-07-21/575331.shtml",
+          "status": 200,
+          "finalUrl": "https://chinajob.mohrss.gov.cn/h5/c/2026-07-21/575331.shtml",
+          "accessible": true,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://www.bilibili.com/video/BV1T1TKzaE72/",
+          "status": 200,
+          "finalUrl": "https://www.bilibili.com/video/BV1T1TKzaE72/",
+          "accessible": true,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://www.jd.com/xinghao/6233e221d1085717d5c6.html",
+          "status": 200,
+          "finalUrl": "https://www.jd.com/xinghao/6233e221d1085717d5c6.html",
+          "accessible": true,
+          "contentType": "text/html;charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "page": "smart-job-terminal.html",
+      "accessibleEvidenceLinks": 3,
+      "passed": true,
+      "links": [
+        {
+          "url": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "status": 200,
+          "finalUrl": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://news.fzu.edu.cn/info/1014/56930.htm",
+          "status": 200,
+          "finalUrl": "https://news.fzu.edu.cn/info/1014/56930.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://www.jd.com/xinghao/6233e221d1085717d5c6.html",
+          "status": 200,
+          "finalUrl": "https://www.jd.com/xinghao/6233e221d1085717d5c6.html",
+          "accessible": true,
+          "contentType": "text/html;charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "page": "career-exploration.html",
+      "accessibleEvidenceLinks": 2,
+      "passed": true,
+      "links": [
+        {
+          "url": "https://www.mju.edu.cn/2024/1209/c1437a186074/page.htm",
+          "status": 200,
+          "finalUrl": "https://www.mju.edu.cn/2024/1209/c1437a186074/page.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://www.mnnu.edu.cn/info/1411/168411.htm",
+          "status": 200,
+          "finalUrl": "https://www.mnnu.edu.cn/info/1411/168411.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        }
+      ]
+    },
+    {
+      "page": "interview-booth.html",
+      "accessibleEvidenceLinks": 3,
+      "passed": true,
+      "links": [
+        {
+          "url": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "status": 200,
+          "finalUrl": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://www.mnnu.edu.cn/info/1411/168411.htm",
+          "status": 200,
+          "finalUrl": "https://www.mnnu.edu.cn/info/1411/168411.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://www.jd.com/brand/670506bbb6387ff4c10.html",
+          "status": 200,
+          "finalUrl": "https://www.jd.com/brand/670506bbb6387ff4c10.html",
+          "accessible": true,
+          "contentType": "text/html;charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "page": "selection-faq.html",
+      "accessibleEvidenceLinks": 4,
+      "passed": true,
+      "links": [
+        {
+          "url": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "status": 200,
+          "finalUrl": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://www.mju.edu.cn/2024/1209/c1437a186074/page.htm",
+          "status": 200,
+          "finalUrl": "https://www.mju.edu.cn/2024/1209/c1437a186074/page.htm",
+          "accessible": true,
+          "contentType": "text/html"
+        },
+        {
+          "url": "https://xuesheng.fzgsxy.edu.cn/uploadfile/2025/0506/20250506033623236.pdf",
+          "status": 0,
+          "finalUrl": "",
+          "accessible": false,
+          "contentType": "",
+          "error": "fetch failed"
+        },
+        {
+          "url": "https://www.bilibili.com/video/BV1T1TKzaE72/",
+          "status": 200,
+          "finalUrl": "https://www.bilibili.com/video/BV1T1TKzaE72/",
+          "accessible": true,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://www.jd.com/xinghao/6233e221d1085717d5c6.html",
+          "status": 200,
+          "finalUrl": "https://www.jd.com/xinghao/6233e221d1085717d5c6.html",
+          "accessible": true,
+          "contentType": "text/html;charset=UTF-8"
+        }
+      ]
+    }
+  ]
+}
