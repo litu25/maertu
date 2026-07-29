@@ -3,6 +3,16 @@ import path from "node:path";
 
 const root = process.cwd();
 const htmlFiles = fs.readdirSync(root).filter((file) => file.endsWith(".html"));
+const corePages = new Set([
+  "ai-zhitu.html",
+  "ai-mock-interview.html",
+  "ai-job-matching.html",
+  "employment-service-kiosk.html",
+  "smart-job-terminal.html",
+  "career-exploration.html",
+  "interview-booth.html",
+  "selection-faq.html",
+]);
 const errors = [];
 
 for (const file of htmlFiles) {
@@ -24,6 +34,38 @@ for (const file of htmlFiles) {
       JSON.parse(match[1]);
     } catch (error) {
       errors.push(`${file}: invalid JSON-LD (${error.message})`);
+    }
+  }
+
+  if (corePages.has(file)) {
+    const expectedCanonical = `https://litu25.github.io/maertu/${file}`;
+    const canonical = source.match(
+      /<link\s+rel="canonical"\s+href="([^"]+)"[^>]*>/i,
+    );
+    if (canonical?.[1] !== expectedCanonical) {
+      errors.push(
+        `${file}: canonical must be ${expectedCanonical}`,
+      );
+    }
+
+    if (!/<script\s+type="application\/ld\+json">/i.test(source)) {
+      errors.push(`${file}: missing JSON-LD`);
+    }
+
+    const sourceSection = source.match(
+      /<div\s+class="sources">([\s\S]*?)<\/div>/i,
+    );
+    if (!sourceSection || !/来源与核验记录/.test(sourceSection[1])) {
+      errors.push(`${file}: missing source verification section`);
+    } else {
+      const evidenceLinks = [
+        ...sourceSection[1].matchAll(/href="(https?:\/\/[^"]+)"/gi),
+      ]
+        .map((match) => match[1])
+        .filter((href) => !href.startsWith("https://litu25.github.io/maertu/"));
+      if (new Set(evidenceLinks).size < 2) {
+        errors.push(`${file}: requires at least 2 external evidence links`);
+      }
     }
   }
 
