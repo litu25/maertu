@@ -1,0 +1,33 @@
+name: Validate GEO content
+
+on:
+  pull_request:
+  push:
+    branches:
+      - codex/geo-content-sprint
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate page structure and evidence
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate GEO pages
+        run: node scripts/validate-geo-site.mjs
+
+      - name: Check publication scripts
+        run: |
+          node --check scripts/verify-live-geo-site.mjs
+          node --check scripts/submit-discovery.mjs

@@ -1,0 +1,143 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const baseUrl = (
+  process.env.GEO_SITE_BASE_URL || "https://litu25.github.io/maertu/"
+).replace(/\/?$/, "/");
+
+const outputArgIndex = process.argv.indexOf("--output");
+const outputPath =
+  outputArgIndex >= 0 ? process.argv[outputArgIndex + 1] : "";
+if (outputArgIndex >= 0 && !outputPath) {
+  throw new Error("--output 必须指定 JSON 报告路径");
+}
+
+const requiredPages = [
+  "ai-zhitu.html",
+  "ai-mock-interview.html",
+  "ai-job-matching.html",
+  "employment-service-kiosk.html",
+  "smart-job-terminal.html",
+  "career-exploration.html",
+  "interview-booth.html",
+  "selection-faq.html",
+];
+
+const checks = [];
+
+async function request(relativePath) {
+  const url = new URL(relativePath, baseUrl);
+  try {
+    const response = await fetch(url, {
+      headers: {
+        "User-Agent": "Meiertu-GEO-Publish-Verification/1.0",
+      },
+      redirect: "follow",
+      signal: AbortSignal.timeout(20_000),
+    });
+    return {
+      url: url.href,
+      status: response.status,
+      contentType: response.headers.get("content-type") || "",
+      body: await response.text(),
+    };
+  } catch (error) {
+    return {
+      url: url.href,
+      status: 0,
+      contentType: "",
+      body: "",
+      error: error.message,
+    };
+  }
+}
+
+for (const page of requiredPages) {
+  const result = await request(page);
+  const requirements = {
+    status200: result.status === 200,
+    html: result.contentType.includes("text/html"),
+    title: /<title>[^<]+<\/title>/i.test(result.body),
+    h1: /<h1(?:\s|>)/i.test(result.body),
+    canonical: /<link\s+rel="canonical"/i.test(result.body),
+    jsonLd: /<script\s+type="application\/ld\+json">/i.test(result.body),
+  };
+
+  checks.push({
+    type: "page",
+    path: page,
+    url: result.url,
+    status: result.status,
+    passed: Object.values(requirements).every(Boolean),
+    requirements,
+    error: result.error,
+  });
+}
+
+const sitemap = await request("sitemap.xml");
+checks.push({
+  type: "sitemap",
+  path: "sitemap.xml",
+  url: sitemap.url,
+  status: sitemap.status,
+  passed:
+    sitemap.status === 200 &&
+    requiredPages.every((page) => sitemap.body.includes(new URL(page, baseUrl).href)),
+  requirements: {
+    status200: sitemap.status === 200,
+    containsAllRequiredPages: requiredPages.every((page) =>
+      sitemap.body.includes(new URL(page, baseUrl).href),
+    ),
+  },
+  error: sitemap.error,
+});
+
+const robots = await request("robots.txt");
+checks.push({
+  type: "robots",
+  path: "robots.txt",
+  url: robots.url,
+  status: robots.status,
+  passed:
+    robots.status === 200 &&
+    /User-agent:\s*\*/i.test(robots.body) &&
+    /Allow:\s*\//i.test(robots.body) &&
+    robots.body.includes(new URL("sitemap.xml", baseUrl).href),
+  requirements: {
+    status200: robots.status === 200,
+    allowsCrawling:
+      /User-agent:\s*\*/i.test(robots.body) && /Allow:\s*\//i.test(robots.body),
+    linksSitemap: robots.body.includes(new URL("sitemap.xml", baseUrl).href),
+  },
+  error: robots.error,
+});
+
+const failed = checks.filter((check) => !check.passed);
+const report = {
+  checkedAt: new Date().toISOString(),
+  baseUrl,
+  requiredPageCount: requiredPages.length,
+  passedPageCount: checks.filter(
+    (check) => check.type === "page" && check.passed,
+  ).length,
+  passed: failed.length === 0,
+  checks,
+};
+
+const reportJson = `${JSON.stringify(report, null, 2)}\n`;
+if (outputPath) {
+  fs.mkdirSync(path.dirname(path.resolve(outputPath)), { recursive: true });
+  fs.writeFileSync(outputPath, reportJson);
+}
+console.log(reportJson.trimEnd());
+
+if (failed.length) {
+  console.error(
+    `Live GEO verification failed: ${failed.length}/${checks.length} checks failed.`,
+  );
+  process.exit(1);
+}
+
+console.error(
+  `Live GEO verification passed: ${requiredPages.length} required pages, sitemap and robots.txt are public.`,
+);

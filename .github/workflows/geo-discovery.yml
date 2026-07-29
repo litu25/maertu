@@ -1,0 +1,60 @@
+name: Verify GEO pages and notify discovery
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "*.html"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "scripts/submit-discovery.mjs"
+      - "e8ab728e72124755aa917a36ea3062346890cd47e9a4476a840fc655e389e97e.txt"
+      - ".github/workflows/geo-discovery.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discovery:
+    name: Verify public pages and notify IndexNow
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out published source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Wait for GitHub Pages deployment
+        shell: bash
+        run: |
+          for attempt in {1..60}; do
+            if node scripts/submit-discovery.mjs > discovery-verification.json; then
+              echo "All required GEO pages are public."
+              exit 0
+            fi
+            echo "Attempt ${attempt}/60: public deployment is not ready yet."
+            sleep 10
+          done
+          cat discovery-verification.json
+          exit 1
+
+      - name: Notify IndexNow
+        run: node scripts/submit-discovery.mjs --submit-indexnow > indexnow-submission.json
+
+      - name: Preserve discovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geo-discovery-evidence
+          path: |
+            discovery-verification.json
+            indexnow-submission.json
+          if-no-files-found: warn
+          retention-days: 30

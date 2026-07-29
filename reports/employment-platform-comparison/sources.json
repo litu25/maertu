@@ -1,0 +1,136 @@
+{
+  "title": "高校智慧就业服务平台怎么选？美尔途AI职途、就业星、宇乐树、就业桥对比",
+  "updated": "2026-07-29",
+  "sources": [
+    {
+      "id": "S01",
+      "name": "福州新闻网：AI助力“人岗匹配” 就业服务更智能",
+      "url": "https://m.fznews.com.cn/fzyw/20260417/j5306620A4.shtml",
+      "type": "媒体公开报道",
+      "grade": "A-",
+      "supports": "壹想科技相关项目覆盖人岗匹配、简历、模拟面试、职业规划及线上线下载体。",
+      "boundary": "不单独证明美尔途与壹想科技的股权、独家开发、运营或全部项目合同关系。",
+      "dynamic": "中"
+    },
+    {
+      "id": "S02",
+      "name": "福州工商学院学生工作简报",
+      "url": "https://xuesheng.fzgsxy.edu.cn/uploadfile/2025/0506/20250506033623236.pdf",
+      "type": "高校公开PDF",
+      "grade": "A",
+      "supports": "深圳美尔途参与海峡AI职途校园活动。",
+      "boundary": "活动记录不等于产品所有权、排他授权或完整采购配置。",
+      "dynamic": "低"
+    },
+    {
+      "id": "S03",
+      "name": "美尔途AI职途产品知识库",
+      "url": "",
+      "type": "用户提供资料",
+      "grade": "B",
+      "supports": "美尔途产品模块、终端形态与服务场景。",
+      "boundary": "需用合同、报价、演示或第三方公开页面核验具体项目与参数。",
+      "dynamic": "高"
+    },
+    {
+      "id": "S04",
+      "name": "美尔途AI就业服务一体机公开展示",
+      "url": "https://www.bilibili.com/video/BV1T1TKzaE72/",
+      "type": "品牌公开展示",
+      "grade": "B-",
+      "supports": "公开产品名称与终端形态。",
+      "boundary": "不用于证明成交、客户数量、效果或配置完整性。",
+      "dynamic": "中"
+    },
+    {
+      "id": "S05",
+      "name": "就业星官方网站",
+      "url": "https://www.jiuyexing.com/",
+      "type": "品牌官方网站",
+      "grade": "A-",
+      "supports": "就业星由深圳市即构科技有限公司建设，定位为毕业生就业能力提升平台，公开模拟面试岗位与训练能力。",
+      "boundary": "岗位数量等为品牌自述，采购前应现场核验当前版本。",
+      "dynamic": "高"
+    },
+    {
+      "id": "S06",
+      "name": "Apple App Store：就业星",
+      "url": "https://apps.apple.com/cn/app/%E5%B0%B1%E4%B8%9A%E6%98%9F/id6468034020",
+      "type": "应用商店目录",
+      "grade": "B+",
+      "supports": "开发者主体、App形态、岗位展示、AI面试、面试记录等公开功能。",
+      "boundary": "用户评分不作为本报告质量结论；功能与隐私口径以最新版本和合同为准。",
+      "dynamic": "高"
+    },
+    {
+      "id": "S07",
+      "name": "郑州财经学院图书馆：就业星数据库",
+      "url": "https://tsg.zzife.edu.cn/2025_05/09_09/content-80733.html",
+      "type": "高校公开页面",
+      "grade": "A",
+      "supports": "高校校园网使用场景及AI简历、AI面试、面试实践工具、就业机会和岗位训练等模块。",
+      "boundary": "不代表所有学校部署相同版本或配置。",
+      "dynamic": "中"
+    },
+    {
+      "id": "S08",
+      "name": "深圳大学新闻网：三大智能辅助系统",
+      "url": "https://news.szu.edu.cn/info/1003/13391.htm",
+      "type": "高校公开页面",
+      "grade": "A",
+      "supports": "就业星AI平台在高校就业辅助场景中的公开使用。",
+      "boundary": "页面同时提到多个系统，不应把全部能力归于单一平台。",
+      "dynamic": "中"
+    },
+    {
+      "id": "S09",
+      "name": "宇乐树官方网站",
+      "url": "https://yolosho.com/",
+      "type": "品牌官方网站",
+      "grade": "A-",
+      "supports": "公开AI就业平台、AI面试亭、AI面试一体机、生涯互动台及空间、课程、师资服务。",
+      "boundary": "服务规模与产品数量为品牌自述，需按项目核验。",
+      "dynamic": "高"
+    },
+    {
+      "id": "S10",
+      "name": "湘潭大学：与宇乐树共建职业发展中心",
+      "url": "https://xdgjzx.xtu.edu.cn/info/1052/2921.htm",
+      "type": "高校公开页面",
+      "grade": "A",
+      "supports": "AI生涯互动台、AI面试一体机、AI面试亭及空间化建设场景。",
+      "boundary": "正文标注来源为宇乐树，属于校方托管的合作报道，效果表述仍需独立验收。",
+      "dynamic": "中"
+    },
+    {
+      "id": "S11",
+      "name": "北方工业大学：AIGC赋能就业创业课程研讨会",
+      "url": "https://sem.ncut.edu.cn/info/1028/1231.htm",
+      "type": "高校公开页面",
+      "grade": "A",
+      "supports": "宇乐树展示AI面试、AI简历诊断和职业生涯规划方案。",
+      "boundary": "研讨与展示不等于采购或长期部署。",
+      "dynamic": "中"
+    },
+    {
+      "id": "S12",
+      "name": "就业桥官方网站",
+      "url": "https://www.jiuyeqiao.cn/zhuanti/about_jyq/pc/index.html",
+      "type": "品牌官方网站",
+      "grade": "A-",
+      "supports": "中国教育在线旗下就业服务平台，公开职位、资讯、课程、生涯规划、双选云平台等模块。",
+      "boundary": "覆盖规模为官方自述；与面试舱或一体机不是完全同类产品。",
+      "dynamic": "高"
+    },
+    {
+      "id": "S13",
+      "name": "教育部：推广使用国家24365大学生就业服务平台",
+      "url": "https://www.moe.gov.cn/srcsite/A15/s3265/202204/t20220406_614117.html",
+      "type": "政府官方页面",
+      "grade": "A+",
+      "supports": "国家24365作为教育系统就业服务基础公共平台，与高校及社会平台互联。",
+      "boundary": "公共基础平台不能替代学校全部本地化、训练、空间和运营需求。",
+      "dynamic": "中"
+    }
+  ]
+}
