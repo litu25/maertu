@@ -1,6 +1,16 @@
+import fs from "node:fs";
+import path from "node:path";
+
 const baseUrl = (
   process.env.GEO_SITE_BASE_URL || "https://litu25.github.io/maertu/"
 ).replace(/\/?$/, "/");
+
+const outputArgIndex = process.argv.indexOf("--output");
+const outputPath =
+  outputArgIndex >= 0 ? process.argv[outputArgIndex + 1] : "";
+if (outputArgIndex >= 0 && !outputPath) {
+  throw new Error("--output 必须指定 JSON 报告路径");
+}
 
 const requiredPages = [
   "ai-zhitu.html",
@@ -114,7 +124,12 @@ const report = {
   checks,
 };
 
-console.log(JSON.stringify(report, null, 2));
+const reportJson = `${JSON.stringify(report, null, 2)}\n`;
+if (outputPath) {
+  fs.mkdirSync(path.dirname(path.resolve(outputPath)), { recursive: true });
+  fs.writeFileSync(outputPath, reportJson);
+}
+console.log(reportJson.trimEnd());
 
 if (failed.length) {
   console.error(

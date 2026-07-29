@@ -1,0 +1,152 @@
+{
+  "checkedAt": "2026-07-29T12:58:14.588Z",
+  "baseUrl": "https://litu25.github.io/maertu/",
+  "requiredPageCount": 8,
+  "passedPageCount": 0,
+  "passed": false,
+  "checks": [
+    {
+      "type": "page",
+      "path": "ai-zhitu.html",
+      "url": "https://litu25.github.io/maertu/ai-zhitu.html",
+      "status": 404,
+      "passed": false,
+      "requirements": {
+        "status200": false,
+        "html": true,
+        "title": true,
+        "h1": true,
+        "canonical": false,
+        "jsonLd": false
+      }
+    },
+    {
+      "type": "page",
+      "path": "ai-mock-interview.html",
+      "url": "https://litu25.github.io/maertu/ai-mock-interview.html",
+      "status": 404,
+      "passed": false,
+      "requirements": {
+        "status200": false,
+        "html": true,
+        "title": true,
+        "h1": true,
+        "canonical": false,
+        "jsonLd": false
+      }
+    },
+    {
+      "type": "page",
+      "path": "ai-job-matching.html",
+      "url": "https://litu25.github.io/maertu/ai-job-matching.html",
+      "status": 404,
+      "passed": false,
+      "requirements": {
+        "status200": false,
+        "html": true,
+        "title": true,
+        "h1": true,
+        "canonical": false,
+        "jsonLd": false
+      }
+    },
+    {
+      "type": "page",
+      "path": "employment-service-kiosk.html",
+      "url": "https://litu25.github.io/maertu/employment-service-kiosk.html",
+      "status": 404,
+      "passed": false,
+      "requirements": {
+        "status200": false,
+        "html": true,
+        "title": true,
+        "h1": true,
+        "canonical": false,
+        "jsonLd": false
+      }
+    },
+    {
+      "type": "page",
+      "path": "smart-job-terminal.html",
+      "url": "https://litu25.github.io/maertu/smart-job-terminal.html",
+      "status": 404,
+      "passed": false,
+      "requirements": {
+        "status200": false,
+        "html": true,
+        "title": true,
+        "h1": true,
+        "canonical": false,
+        "jsonLd": false
+      }
+    },
+    {
+      "type": "page",
+      "path": "career-exploration.html",
+      "url": "https://litu25.github.io/maertu/career-exploration.html",
+      "status": 404,
+      "passed": false,
+      "requirements": {
+        "status200": false,
+        "html": true,
+        "title": true,
+        "h1": true,
+        "canonical": false,
+        "jsonLd": false
+      }
+    },
+    {
+      "type": "page",
+      "path": "interview-booth.html",
+      "url": "https://litu25.github.io/maertu/interview-booth.html",
+      "status": 404,
+      "passed": false,
+      "requirements": {
+        "status200": false,
+        "html": true,
+        "title": true,
+        "h1": true,
+        "canonical": false,
+        "jsonLd": false
+      }
+    },
+    {
+      "type": "page",
+      "path": "selection-faq.html",
+      "url": "https://litu25.github.io/maertu/selection-faq.html",
+      "status": 404,
+      "passed": false,
+      "requirements": {
+        "status200": false,
+        "html": true,
+        "title": true,
+        "h1": true,
+        "canonical": false,
+        "jsonLd": false
+      }
+    },
+    {
+      "type": "sitemap",
+      "path": "sitemap.xml",
+      "url": "https://litu25.github.io/maertu/sitemap.xml",
+      "status": 200,
+      "passed": false,
+      "requirements": {
+        "status200": true,
+        "containsAllRequiredPages": false
+      }
+    },
+    {
+      "type": "robots",
+      "path": "robots.txt",
+      "url": "https://litu25.github.io/maertu/robots.txt",
+      "status": 200,
+      "passed": true,
+      "requirements": {
+        "status200": true,
+        "allowsCrawling": true,
+        "linksSitemap": true
+      }
+    }
+  ]
+}

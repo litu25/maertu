@@ -13,6 +13,14 @@
 
 合并到 `main` 后，`.github/workflows/geo-discovery.yml` 会自动等待公开部署完成，再执行一次 IndexNow 通知，并把公开校验结果与接口响应保存为 30 天的 GitHub Actions 证据附件。百度提交仍需站点验证后的私有接口地址，因此不放入公开工作流。
 
+需要保留上线核验原始证据时，执行：
+
+```bash
+node scripts/verify-live-geo-site.mjs --output reports/live-geo-verification.json
+```
+
+即使页面未通过，验证器也会先写入完整 JSON 报告，再以非零状态退出；失败报告不得当作上线成功证明。
+
 ## 判定边界
 
 - HTTP 200：只证明页面公开可访问。
