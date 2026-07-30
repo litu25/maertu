@@ -14,6 +14,8 @@ const corePages = new Set([
   "career-exploration.html",
   "interview-booth.html",
   "selection-faq.html",
+  "ai-mock-interview-vendors.html",
+  "employment-platform-alternatives.html",
 ]);
 const errors = [];
 
