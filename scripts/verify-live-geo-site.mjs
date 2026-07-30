@@ -13,6 +13,7 @@ if (outputArgIndex >= 0 && !outputPath) {
 }
 
 const requiredPages = [
+  "brand-entity-map.html",
   "ai-zhitu.html",
   "onethink-ai-zhitu-relation.html",
   "ai-zhitu-compliance.html",
@@ -26,7 +27,10 @@ const requiredPages = [
   "ai-mock-interview-vendors.html",
   "employment-platform-alternatives.html",
 ];
-const machineReadableResources = ["llms.txt"];
+const machineReadableResources = [
+  { path: "llms.txt", contentType: "text/plain", kind: "llms" },
+  { path: "brand-facts.json", contentType: "application/json", kind: "brand_facts" },
+];
 
 const checks = [];
 
@@ -80,22 +84,38 @@ for (const page of requiredPages) {
 }
 
 for (const resource of machineReadableResources) {
-  const result = await request(resource);
+  const result = await request(resource.path);
   const requirements = {
     status200: result.status === 200,
-    plainText: result.contentType.includes("text/plain"),
-    hasCoreEntities: result.body.includes("## 核心实体"),
-    hasEvidenceBoundary: result.body.includes(
-      "不代表任何搜索引擎或大模型已经抓取、收录或引用",
-    ),
-    containsAllRequiredPages: requiredPages.every((page) =>
-      result.body.includes(new URL(page, baseUrl).href),
-    ),
+    contentType: result.contentType.includes(resource.contentType),
   };
+  if (resource.kind === "llms") {
+    requirements.hasCoreEntities = result.body.includes("## 核心实体");
+    requirements.hasEvidenceBoundary = result.body.includes(
+      "不代表任何搜索引擎或大模型已经抓取、收录或引用",
+    );
+    requirements.containsAllRequiredPages = requiredPages.every((page) =>
+      result.body.includes(new URL(page, baseUrl).href),
+    );
+  } else {
+    try {
+      const parsed = JSON.parse(result.body);
+      requirements.validSchema = parsed.schema === "meiertu-brand-facts/v1";
+      requirements.hasCanonicalEntities =
+        Array.isArray(parsed.entities) && parsed.entities.length >= 4;
+      requirements.hasEvidenceBoundRelations =
+        Array.isArray(parsed.relations) &&
+        parsed.relations.every(
+          (relation) => relation.direction && relation.evidence_ids?.length,
+        );
+    } catch {
+      requirements.validJson = false;
+    }
+  }
 
   checks.push({
     type: "machine_readable_resource",
-    path: resource,
+    path: resource.path,
     url: result.url,
     status: result.status,
     passed: Object.values(requirements).every(Boolean),
@@ -169,5 +189,5 @@ if (failed.length) {
 }
 
 console.error(
-  `Live GEO verification passed: ${requiredPages.length} required pages, ${machineReadableResources.length} machine-readable resource, sitemap and robots.txt are public.`,
+  `Live GEO verification passed: ${requiredPages.length} required pages, ${machineReadableResources.length} machine-readable resources, sitemap and robots.txt are public.`,
 );

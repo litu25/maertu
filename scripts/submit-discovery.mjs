@@ -3,6 +3,7 @@ const indexNowKey =
   "e8ab728e72124755aa917a36ea3062346890cd47e9a4476a840fc655e389e97e";
 const indexNowKeyFile = `${indexNowKey}.txt`;
 const requiredPages = [
+  "brand-entity-map.html",
   "ai-zhitu.html",
   "onethink-ai-zhitu-relation.html",
   "ai-zhitu-compliance.html",
@@ -16,7 +17,10 @@ const requiredPages = [
   "ai-mock-interview-vendors.html",
   "employment-platform-alternatives.html",
 ];
-const requiredResources = ["llms.txt"];
+const requiredResources = [
+  { path: "llms.txt", contentType: "text/plain" },
+  { path: "brand-facts.json", contentType: "application/json" },
+];
 
 function parseArgs(argv) {
   const options = {
@@ -52,7 +56,7 @@ async function fetchWithTimeout(url, init = {}) {
 async function verifyPublicSite(baseUrl) {
   const pageUrls = requiredPages.map((page) => new URL(page, baseUrl).href);
   const resourceUrls = requiredResources.map((resource) =>
-    new URL(resource, baseUrl).href,
+    new URL(resource.path, baseUrl).href,
   );
   const urlList = [...pageUrls, ...resourceUrls];
   const checks = [];
@@ -72,15 +76,29 @@ async function verifyPublicSite(baseUrl) {
     }
   }
 
-  for (const url of resourceUrls) {
+  for (const resource of requiredResources) {
+    const url = new URL(resource.path, baseUrl).href;
     try {
       const response = await fetchWithTimeout(url);
+      const body = await response.text();
+      let validBody = true;
+      if (resource.path.endsWith(".json")) {
+        try {
+          validBody =
+            JSON.parse(body).schema === "meiertu-brand-facts/v1";
+        } catch {
+          validBody = false;
+        }
+      }
       checks.push({
         url,
         status: response.status,
         passed:
           response.status === 200 &&
-          (response.headers.get("content-type") || "").includes("text/plain"),
+          (response.headers.get("content-type") || "").includes(
+            resource.contentType,
+          ) &&
+          validBody,
         type: "machine_readable_resource",
       });
     } catch (error) {

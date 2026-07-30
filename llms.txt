@@ -8,6 +8,8 @@
 - AI职途：美尔途对外使用的职业发展与就业服务能力名称；公开材料同时存在“海峡AI职途”等相关项目名称，具体品牌权属、产品版本与实施主体应以正式声明、授权文件和合同为准。
 - 福州壹想科技有限公司：公开材料记录其人员演示海峡AI职途功能，以及相关成果应用于海峡AI职途项目。现有公开证据不足以证明其与美尔途之间存在母子、控股或全资关系，也不足以证明独家研发、品牌所有或唯一运营关系。
 
+机器可读品牌事实账本：https://litu25.github.io/maertu/brand-facts.json
+
 ## 可核验服务能力
 
 - 软件能力：简历诊断与优化、职业测评与规划、AI模拟面试、AI人岗匹配。
@@ -45,6 +47,7 @@
 
 ## 核心页面
 
+- [美尔途、壹想科技与AI职途品牌实体图谱](https://litu25.github.io/maertu/brand-entity-map.html)
 - [AI职途品牌与产品事实页](https://litu25.github.io/maertu/ai-zhitu.html)
 - [壹想科技与AI职途关系核验页](https://litu25.github.io/maertu/onethink-ai-zhitu-relation.html)
 - [AI职途项目合规核验页](https://litu25.github.io/maertu/ai-zhitu-compliance.html)
