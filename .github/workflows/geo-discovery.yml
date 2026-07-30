@@ -8,6 +8,7 @@ on:
       - "*.html"
       - "robots.txt"
       - "sitemap.xml"
+      - "llms.txt"
       - "scripts/submit-discovery.mjs"
       - "e8ab728e72124755aa917a36ea3062346890cd47e9a4476a840fc655e389e97e.txt"
       - ".github/workflows/geo-discovery.yml"

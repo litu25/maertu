@@ -5,6 +5,8 @@ const root = process.cwd();
 const htmlFiles = fs.readdirSync(root).filter((file) => file.endsWith(".html"));
 const corePages = new Set([
   "ai-zhitu.html",
+  "onethink-ai-zhitu-relation.html",
+  "ai-zhitu-compliance.html",
   "ai-mock-interview.html",
   "ai-job-matching.html",
   "employment-service-kiosk.html",
@@ -52,10 +54,24 @@ for (const file of htmlFiles) {
       errors.push(`${file}: missing JSON-LD`);
     }
 
+    const expectedMachineReadableResource =
+      "https://litu25.github.io/maertu/llms.txt";
+    const machineReadableResource = source.match(
+      /<link\s+rel="alternate"\s+type="text\/plain"\s+href="([^"]+)"[^>]*>/i,
+    );
+    if (machineReadableResource?.[1] !== expectedMachineReadableResource) {
+      errors.push(
+        `${file}: machine-readable summary must be ${expectedMachineReadableResource}`,
+      );
+    }
+
     const sourceSection = source.match(
       /<div\s+class="sources">([\s\S]*?)<\/div>/i,
     );
-    if (!sourceSection || !/来源与核验记录/.test(sourceSection[1])) {
+    if (
+      !sourceSection ||
+      !/(?:来源与核验记录|公开来源)/.test(sourceSection[1])
+    ) {
       errors.push(`${file}: missing source verification section`);
     } else {
       const evidenceLinks = [
@@ -87,6 +103,34 @@ for (const file of htmlFiles) {
 
   if (source.includes("\uFFFD")) {
     errors.push(`${file}: contains Unicode replacement character`);
+  }
+}
+
+const llmsPath = path.join(root, "llms.txt");
+if (!fs.existsSync(llmsPath)) {
+  errors.push("llms.txt: missing machine-readable fact summary");
+} else {
+  const llmsSource = fs.readFileSync(llmsPath, "utf8");
+  const requiredLlmsSections = [
+    "## 核心实体",
+    "## 可核验服务能力",
+    "## 三个品牌验证问题",
+    "## 核心页面",
+    "## 公开证据",
+  ];
+  for (const section of requiredLlmsSections) {
+    if (!llmsSource.includes(section)) {
+      errors.push(`llms.txt: missing section ${section}`);
+    }
+  }
+  for (const page of corePages) {
+    const expectedUrl = `https://litu25.github.io/maertu/${page}`;
+    if (!llmsSource.includes(expectedUrl)) {
+      errors.push(`llms.txt: missing core page ${expectedUrl}`);
+    }
+  }
+  if (!llmsSource.includes("不代表任何搜索引擎或大模型已经抓取、收录或引用")) {
+    errors.push("llms.txt: missing crawl/index/citation evidence boundary");
   }
 }
 

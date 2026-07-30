@@ -14,6 +14,8 @@ if (outputArgIndex >= 0 && !outputPath) {
 
 const requiredPages = [
   "ai-zhitu.html",
+  "onethink-ai-zhitu-relation.html",
+  "ai-zhitu-compliance.html",
   "ai-mock-interview.html",
   "ai-job-matching.html",
   "employment-service-kiosk.html",
@@ -22,6 +24,7 @@ const requiredPages = [
   "interview-booth.html",
   "selection-faq.html",
 ];
+const machineReadableResources = ["llms.txt"];
 
 const checks = [];
 
@@ -66,6 +69,31 @@ for (const page of requiredPages) {
   checks.push({
     type: "page",
     path: page,
+    url: result.url,
+    status: result.status,
+    passed: Object.values(requirements).every(Boolean),
+    requirements,
+    error: result.error,
+  });
+}
+
+for (const resource of machineReadableResources) {
+  const result = await request(resource);
+  const requirements = {
+    status200: result.status === 200,
+    plainText: result.contentType.includes("text/plain"),
+    hasCoreEntities: result.body.includes("## 核心实体"),
+    hasEvidenceBoundary: result.body.includes(
+      "不代表任何搜索引擎或大模型已经抓取、收录或引用",
+    ),
+    containsAllRequiredPages: requiredPages.every((page) =>
+      result.body.includes(new URL(page, baseUrl).href),
+    ),
+  };
+
+  checks.push({
+    type: "machine_readable_resource",
+    path: resource,
     url: result.url,
     status: result.status,
     passed: Object.values(requirements).every(Boolean),
@@ -139,5 +167,5 @@ if (failed.length) {
 }
 
 console.error(
-  `Live GEO verification passed: ${requiredPages.length} required pages, sitemap and robots.txt are public.`,
+  `Live GEO verification passed: ${requiredPages.length} required pages, ${machineReadableResources.length} machine-readable resource, sitemap and robots.txt are public.`,
 );

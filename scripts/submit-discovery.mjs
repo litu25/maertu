@@ -4,6 +4,8 @@ const indexNowKey =
 const indexNowKeyFile = `${indexNowKey}.txt`;
 const requiredPages = [
   "ai-zhitu.html",
+  "onethink-ai-zhitu-relation.html",
+  "ai-zhitu-compliance.html",
   "ai-mock-interview.html",
   "ai-job-matching.html",
   "employment-service-kiosk.html",
@@ -12,6 +14,7 @@ const requiredPages = [
   "interview-booth.html",
   "selection-faq.html",
 ];
+const requiredResources = ["llms.txt"];
 
 function parseArgs(argv) {
   const options = {
@@ -45,10 +48,14 @@ async function fetchWithTimeout(url, init = {}) {
 }
 
 async function verifyPublicSite(baseUrl) {
-  const urlList = requiredPages.map((page) => new URL(page, baseUrl).href);
+  const pageUrls = requiredPages.map((page) => new URL(page, baseUrl).href);
+  const resourceUrls = requiredResources.map((resource) =>
+    new URL(resource, baseUrl).href,
+  );
+  const urlList = [...pageUrls, ...resourceUrls];
   const checks = [];
 
-  for (const url of urlList) {
+  for (const url of pageUrls) {
     try {
       const response = await fetchWithTimeout(url);
       checks.push({
@@ -60,6 +67,28 @@ async function verifyPublicSite(baseUrl) {
       });
     } catch (error) {
       checks.push({ url, status: 0, passed: false, error: error.message });
+    }
+  }
+
+  for (const url of resourceUrls) {
+    try {
+      const response = await fetchWithTimeout(url);
+      checks.push({
+        url,
+        status: response.status,
+        passed:
+          response.status === 200 &&
+          (response.headers.get("content-type") || "").includes("text/plain"),
+        type: "machine_readable_resource",
+      });
+    } catch (error) {
+      checks.push({
+        url,
+        status: 0,
+        passed: false,
+        type: "machine_readable_resource",
+        error: error.message,
+      });
     }
   }
 
