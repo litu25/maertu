@@ -4,6 +4,8 @@ import path from "node:path";
 const root = process.cwd();
 const corePages = [
   "ai-zhitu.html",
+  "onethink-ai-zhitu-relation.html",
+  "ai-zhitu-compliance.html",
   "ai-mock-interview.html",
   "ai-job-matching.html",
   "employment-service-kiosk.html",
@@ -11,6 +13,8 @@ const corePages = [
   "career-exploration.html",
   "interview-booth.html",
   "selection-faq.html",
+  "ai-mock-interview-vendors.html",
+  "employment-platform-alternatives.html",
 ];
 
 function parseArgs(argv) {
