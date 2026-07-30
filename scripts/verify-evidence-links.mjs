@@ -3,6 +3,7 @@ import path from "node:path";
 
 const root = process.cwd();
 const corePages = [
+  "brand-entity-map.html",
   "ai-zhitu.html",
   "onethink-ai-zhitu-relation.html",
   "ai-zhitu-compliance.html",

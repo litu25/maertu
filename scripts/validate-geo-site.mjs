@@ -4,6 +4,7 @@ import path from "node:path";
 const root = process.cwd();
 const htmlFiles = fs.readdirSync(root).filter((file) => file.endsWith(".html"));
 const corePages = new Set([
+  "brand-entity-map.html",
   "ai-zhitu.html",
   "onethink-ai-zhitu-relation.html",
   "ai-zhitu-compliance.html",
@@ -133,6 +134,31 @@ if (!fs.existsSync(llmsPath)) {
   }
   if (!llmsSource.includes("不代表任何搜索引擎或大模型已经抓取、收录或引用")) {
     errors.push("llms.txt: missing crawl/index/citation evidence boundary");
+  }
+}
+
+const brandFactsPath = path.join(root, "brand-facts.json");
+if (!fs.existsSync(brandFactsPath)) {
+  errors.push("brand-facts.json: missing machine-readable brand fact ledger");
+} else {
+  try {
+    const brandFacts = JSON.parse(fs.readFileSync(brandFactsPath, "utf8"));
+    if (brandFacts.schema !== "meiertu-brand-facts/v1") {
+      errors.push("brand-facts.json: invalid schema");
+    }
+    if (!Array.isArray(brandFacts.entities) || brandFacts.entities.length < 4) {
+      errors.push("brand-facts.json: requires canonical entities");
+    }
+    if (!Array.isArray(brandFacts.relations) || brandFacts.relations.length < 3) {
+      errors.push("brand-facts.json: requires evidence-bound relations");
+    }
+    for (const relation of brandFacts.relations || []) {
+      if (!relation.direction || !relation.evidence_ids?.length) {
+        errors.push("brand-facts.json: every relation needs direction and evidence_ids");
+      }
+    }
+  } catch (error) {
+    errors.push(`brand-facts.json: invalid JSON (${error.message})`);
   }
 }
 

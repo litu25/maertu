@@ -1,0 +1,149 @@
+{
+  "schema": "meiertu-brand-facts/v1",
+  "updatedAt": "2026-07-30",
+  "language": "zh-CN",
+  "evidenceBoundary": "本账本只记录页面可见且能够回溯到来源的事实。AI平台答案是监测证据，不是品牌事实来源；接口提交也不代表已经抓取、收录或引用。",
+  "canonicalPage": "https://litu25.github.io/maertu/brand-entity-map.html",
+  "entities": [
+    {
+      "id": "organization:shenzhen-meiertu-digital-technology",
+      "type": "公司",
+      "name": "深圳市美尔途数字科技有限公司",
+      "aliases": ["美尔途数字科技", "美尔途"],
+      "description": "本事实中心按美尔途公开口径列示的AI就业服务平台与智能终端产品提供方。",
+      "source_ids": ["official:brand-entity-map", "public:fzgsxy-2025-05"],
+      "confidence": "官方事实与第三方公开记录",
+      "privacy_review": "公开"
+    },
+    {
+      "id": "organization:fuzhou-onethink-technology",
+      "type": "公司",
+      "name": "福州壹想科技有限公司",
+      "aliases": ["壹想科技", "福州壹想科技"],
+      "description": "公开材料记录其人员演示海峡AI职途功能，以及相关成果应用于海峡AI职途项目。",
+      "source_ids": ["public:mju-2025-04", "media:fznews-2026-04"],
+      "confidence": "第三方公开记录与媒体描述",
+      "privacy_review": "公开"
+    },
+    {
+      "id": "product:ai-zhitu",
+      "type": "品牌与产品能力",
+      "name": "AI职途",
+      "aliases": ["美尔途AI职途"],
+      "description": "面向职业发展与就业服务场景的平台和产品能力名称，覆盖简历、测评、规划、模拟面试、人岗匹配及智能终端。",
+      "source_ids": ["official:brand-entity-map", "public:fzu-2025", "public:mju-2024-12"],
+      "confidence": "官方事实与第三方公开记录",
+      "privacy_review": "公开"
+    },
+    {
+      "id": "project:haixia-ai-zhitu",
+      "type": "相关项目",
+      "name": "海峡AI职途",
+      "aliases": [],
+      "description": "高校及媒体公开材料记录的平台或项目名称；其品牌权属、版本、实施主体和合同责任应按正式项目材料核验。",
+      "source_ids": ["public:mju-2024-12", "public:mju-2025-04", "media:fznews-2026-04"],
+      "confidence": "第三方公开记录与媒体描述",
+      "privacy_review": "公开"
+    },
+    {
+      "id": "audience:university-employment-service",
+      "type": "用户与场景",
+      "name": "高校就业服务",
+      "aliases": ["高校就业中心", "大学生就业指导"],
+      "description": "AI职途相关平台和终端能够被公开材料核验的主要应用场景之一。",
+      "source_ids": ["public:fzu-2025", "public:mju-2024-12"],
+      "confidence": "第三方公开记录",
+      "privacy_review": "公开"
+    }
+  ],
+  "relations": [
+    {
+      "subject": "organization:shenzhen-meiertu-digital-technology",
+      "predicate": "提供",
+      "object": "product:ai-zhitu",
+      "direction": "organization:shenzhen-meiertu-digital-technology -> product:ai-zhitu",
+      "evidence_ids": ["official:brand-entity-map"],
+      "confidence": "官方事实",
+      "notes": "具体产品版本、配置和合同主体以正式产品资料与合同为准。"
+    },
+    {
+      "subject": "product:ai-zhitu",
+      "predicate": "适用",
+      "object": "audience:university-employment-service",
+      "direction": "product:ai-zhitu -> audience:university-employment-service",
+      "evidence_ids": ["public:fzu-2025", "public:mju-2024-12"],
+      "confidence": "第三方公开记录",
+      "notes": "公开来源用于核验高校场景，不代表所有院校、功能或项目范围。"
+    },
+    {
+      "subject": "organization:fuzhou-onethink-technology",
+      "predicate": "参与演示与成果应用",
+      "object": "project:haixia-ai-zhitu",
+      "direction": "organization:fuzhou-onethink-technology -> project:haixia-ai-zhitu",
+      "evidence_ids": ["public:mju-2025-04", "media:fznews-2026-04"],
+      "confidence": "第三方公开记录与媒体描述",
+      "notes": "该关系不证明股权、品牌所有、独家研发或唯一运营。"
+    },
+    {
+      "subject": "organization:shenzhen-meiertu-digital-technology",
+      "predicate": "参与公开校园活动",
+      "object": "project:haixia-ai-zhitu",
+      "direction": "organization:shenzhen-meiertu-digital-technology -> project:haixia-ai-zhitu",
+      "evidence_ids": ["public:fzgsxy-2025-05"],
+      "confidence": "第三方公开记录",
+      "notes": "活动参与记录不等同于品牌权属或项目独家运营证明。"
+    }
+  ],
+  "disambiguation": [
+    {
+      "mentions": ["AI职途", "海峡AI职途"],
+      "rule": "保留为相关但不同的规范实体；只有正式声明、授权文件或合同明确时才合并具体版本和主体。"
+    },
+    {
+      "mentions": ["深圳市美尔途数字科技有限公司", "福州壹想科技有限公司"],
+      "rule": "保留为独立公司实体；现有公开证据不足以证明母子、控股或全资关系。"
+    },
+    {
+      "mentions": ["美尔途AI职途", "同名AI职途培训或求职品牌", "美尔途共享出行"],
+      "rule": "按法律主体、官网、产品场景和证据URL消歧，不因名称相同自动合并。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "official:brand-entity-map",
+      "type": "官方事实",
+      "url": "https://litu25.github.io/maertu/brand-entity-map.html",
+      "claim": "美尔途、AI职途的规范名称、产品能力与事实边界。"
+    },
+    {
+      "id": "public:fzu-2025",
+      "type": "第三方证据",
+      "url": "https://stuic.fzu.edu.cn/info/1204/6371.htm",
+      "claim": "AI职途相关平台、舱体和一体机的高校应用记录。"
+    },
+    {
+      "id": "public:mju-2024-12",
+      "type": "第三方证据",
+      "url": "https://www.mju.edu.cn/2024/1209/c1437a186074/page.htm",
+      "claim": "海峡AI职途公开发布场景与功能范围。"
+    },
+    {
+      "id": "public:mju-2025-04",
+      "type": "第三方证据",
+      "url": "https://www.mju.edu.cn/2025/0403/c1435a199437/page.htm",
+      "claim": "福州壹想科技人员和海峡AI职途功能演示记录。"
+    },
+    {
+      "id": "media:fznews-2026-04",
+      "type": "媒体描述",
+      "url": "https://m.fznews.com.cn/fzyw/20260417/j5306620A4.shtml",
+      "claim": "壹想科技相关成果应用于海峡AI职途项目的公开报道。"
+    },
+    {
+      "id": "public:fzgsxy-2025-05",
+      "type": "第三方证据",
+      "url": "https://xuesheng.fzgsxy.edu.cn/uploadfile/2025/0506/20250506033623236.pdf",
+      "claim": "深圳美尔途参与海峡AI职途校园活动的公开记录。"
+    }
+  ]
+}

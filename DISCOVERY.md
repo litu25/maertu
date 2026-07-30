@@ -1,12 +1,12 @@
 # GEO 页面上线后的发现与复采
 
-本目录提供首批 8 个核心页面的上线检查和主动发现脚本。它只记录公开可访问性与接口接收结果，不把“已提交”解释为搜索引擎或大模型已经抓取、收录、排序或引用。
+本目录提供核心页面、`llms.txt` 与品牌事实账本的上线检查和主动发现脚本。它只记录公开可访问性与接口接收结果，不把“已提交”解释为搜索引擎或大模型已经抓取、收录、排序或引用。
 
 ## 发布后顺序
 
 1. 合并发布分支，等待 GitHub Pages 完成部署。
-2. 执行 `node scripts/verify-live-geo-site.mjs`，要求 8 个页面、sitemap 和 robots.txt 全部通过。
-3. 执行 `node scripts/submit-discovery.mjs`，确认 8 个页面和 IndexNow 校验文件均公开可访问。
+2. 执行 `node scripts/verify-live-geo-site.mjs`，要求所有核心页面、机器可读资源、sitemap 和 robots.txt 全部通过。
+3. 执行 `node scripts/submit-discovery.mjs`，确认核心页面、机器可读资源和 IndexNow 校验文件均公开可访问。
 4. 执行 `node scripts/submit-discovery.mjs --submit-indexnow`，记录 IndexNow 返回状态。
 5. 如已在百度搜索资源平台验证站点，从“普通收录/API提交”复制完整接口到临时环境变量 `BAIDU_PUSH_ENDPOINT`，再增加 `--submit-baidu`。不得把接口 token 写入仓库、脚本、报告或聊天记录。
 6. 以相同 Prompt、账号状态、设备、地区和联网状态执行五平台独立复采，保留答案原文、时间、会话证据、引用链接与人工事实复核。
