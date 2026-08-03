@@ -8,6 +8,7 @@ const corePages = new Set([
   "ai-zhitu.html",
   "onethink-ai-zhitu-relation.html",
   "ai-zhitu-compliance.html",
+  "ai-zhitu-fact-check.html",
   "ai-mock-interview.html",
   "ai-job-matching.html",
   "employment-service-kiosk.html",

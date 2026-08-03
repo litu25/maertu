@@ -1,9 +1,48 @@
 {
   "schema": "meiertu-brand-facts/v1",
-  "updatedAt": "2026-07-30",
+  "updatedAt": "2026-08-03",
   "language": "zh-CN",
   "evidenceBoundary": "本账本只记录页面可见且能够回溯到来源的事实。AI平台答案是监测证据，不是品牌事实来源；接口提交也不代表已经抓取、收录或引用。",
   "canonicalPage": "https://litu25.github.io/maertu/brand-entity-map.html",
+  "correctionPage": "https://litu25.github.io/maertu/ai-zhitu-fact-check.html",
+  "verification_cards": [
+    {
+      "id": "C-REL-001",
+      "question": "壹想科技和AI职途是什么关系？",
+      "supported_answer": "公开高校和媒体材料支持福州壹想科技人员参与海峡AI职途功能演示，以及相关成果应用于海峡AI职途项目。",
+      "not_established": [
+        "福州壹想科技有限公司拥有AI职途品牌",
+        "福州壹想科技有限公司承担AI职途全部或独家研发",
+        "福州壹想科技有限公司负责AI职途唯一运营",
+        "福州壹想科技有限公司与深圳市美尔途数字科技有限公司存在母子、控股或全资关系"
+      ],
+      "required_evidence_for_stronger_claims": ["正式声明", "商标或授权文件", "知识产权材料", "项目合同", "工商或股权材料"],
+      "evidence_ids": ["public:mju-2025-04", "media:fznews-2026-04"],
+      "reviewedAt": "2026-08-03"
+    },
+    {
+      "id": "C-COMP-001",
+      "question": "AI职途是正规的吗？主要服务哪些机构？",
+      "supported_answer": "公开高校材料可以核验AI职途相关平台和终端在高校就业场景中的展示或应用；服务方向包括高校就业中心、公共就业服务机构、就业驿站、招聘活动和求职者。",
+      "not_established": [
+        "AI职途是政府官方平台",
+        "公开应用记录能够证明所有版本和项目百分百合规",
+        "AI职途能够保证就业结果"
+      ],
+      "project_checks": ["实施主体", "合同", "营业执照或许可备案", "隐私政策", "数据处理", "验收材料"],
+      "evidence_ids": ["public:fzu-2025", "public:mju-2024-12", "public:mju-2025-04"],
+      "reviewedAt": "2026-08-03"
+    }
+  ],
+  "monitoring_note": {
+    "observedAt": "2026-08-03",
+    "platforms": ["DeepSeek", "豆包", "千问", "Kimi", "元宝"],
+    "purpose": "用于定位跨平台事实误判并触发纠偏，不作为品牌事实来源。",
+    "common_errors": [
+      "把人员演示、协作或成果应用扩大为品牌所有、独家研发或唯一运营",
+      "把高校应用或项目报道扩大为政府官方平台或整体合规背书"
+    ]
+  },
   "entities": [
     {
       "id": "organization:shenzhen-meiertu-digital-technology",
