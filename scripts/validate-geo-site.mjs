@@ -18,6 +18,7 @@ const corePages = new Set([
   "selection-faq.html",
   "ai-mock-interview-vendors.html",
   "employment-platform-alternatives.html",
+  "p0-candidate-map.html",
 ]);
 const errors = [];
 
@@ -160,6 +161,43 @@ if (!fs.existsSync(brandFactsPath)) {
     }
   } catch (error) {
     errors.push(`brand-facts.json: invalid JSON (${error.message})`);
+  }
+}
+
+const candidateMapPath = path.join(root, "p0-candidate-map.json");
+if (!fs.existsSync(candidateMapPath)) {
+  errors.push("p0-candidate-map.json: missing machine-readable P0 candidate map");
+} else {
+  try {
+    const candidateMap = JSON.parse(fs.readFileSync(candidateMapPath, "utf8"));
+    if (candidateMap.schema !== "meiertu-geo-p0-candidate-map/v1") {
+      errors.push("p0-candidate-map.json: invalid schema");
+    }
+    if (!Array.isArray(candidateMap.questions) || candidateMap.questions.length !== 3) {
+      errors.push("p0-candidate-map.json: requires exactly 3 P0 questions");
+    }
+    if (!Array.isArray(candidateMap.sources) || candidateMap.sources.length < 8) {
+      errors.push("p0-candidate-map.json: requires an evidence source ledger");
+    }
+    const sourceIds = new Set((candidateMap.sources || []).map((source) => source.id));
+    for (const question of candidateMap.questions || []) {
+      if (!question.promptId || !question.question || !question.answer) {
+        errors.push("p0-candidate-map.json: every question needs promptId, question and answer");
+      }
+      if (!Array.isArray(question.candidates) || question.candidates.length < 3) {
+        errors.push(`p0-candidate-map.json: prompt ${question.promptId} needs at least 3 candidates`);
+      }
+      for (const candidate of question.candidates || []) {
+        if (!candidate.name || !candidate.fit || !candidate.verification) {
+          errors.push(`p0-candidate-map.json: prompt ${question.promptId} has an incomplete candidate`);
+        }
+        if (!candidate.evidenceIds?.length || candidate.evidenceIds.some((id) => !sourceIds.has(id))) {
+          errors.push(`p0-candidate-map.json: prompt ${question.promptId} has unresolved evidence IDs`);
+        }
+      }
+    }
+  } catch (error) {
+    errors.push(`p0-candidate-map.json: invalid JSON (${error.message})`);
   }
 }
 
