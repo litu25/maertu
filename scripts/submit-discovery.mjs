@@ -17,10 +17,12 @@ const requiredPages = [
   "selection-faq.html",
   "ai-mock-interview-vendors.html",
   "employment-platform-alternatives.html",
+  "p0-candidate-map.html",
 ];
 const requiredResources = [
   { path: "llms.txt", contentType: "text/plain" },
-  { path: "brand-facts.json", contentType: "application/json" },
+  { path: "brand-facts.json", contentType: "application/json", schema: "meiertu-brand-facts/v1" },
+  { path: "p0-candidate-map.json", contentType: "application/json", schema: "meiertu-geo-p0-candidate-map/v1" },
 ];
 
 function parseArgs(argv) {
@@ -85,8 +87,7 @@ async function verifyPublicSite(baseUrl) {
       let validBody = true;
       if (resource.path.endsWith(".json")) {
         try {
-          validBody =
-            JSON.parse(body).schema === "meiertu-brand-facts/v1";
+          validBody = JSON.parse(body).schema === resource.schema;
         } catch {
           validBody = false;
         }

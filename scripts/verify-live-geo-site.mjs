@@ -27,10 +27,12 @@ const requiredPages = [
   "selection-faq.html",
   "ai-mock-interview-vendors.html",
   "employment-platform-alternatives.html",
+  "p0-candidate-map.html",
 ];
 const machineReadableResources = [
   { path: "llms.txt", contentType: "text/plain", kind: "llms" },
   { path: "brand-facts.json", contentType: "application/json", kind: "brand_facts" },
+  { path: "p0-candidate-map.json", contentType: "application/json", kind: "p0_candidates" },
 ];
 
 const checks = [];
@@ -98,7 +100,7 @@ for (const resource of machineReadableResources) {
     requirements.containsAllRequiredPages = requiredPages.every((page) =>
       result.body.includes(new URL(page, baseUrl).href),
     );
-  } else {
+  } else if (resource.kind === "brand_facts") {
     try {
       const parsed = JSON.parse(result.body);
       requirements.validSchema = parsed.schema === "meiertu-brand-facts/v1";
@@ -108,6 +110,23 @@ for (const resource of machineReadableResources) {
         Array.isArray(parsed.relations) &&
         parsed.relations.every(
           (relation) => relation.direction && relation.evidence_ids?.length,
+        );
+    } catch {
+      requirements.validJson = false;
+    }
+  } else {
+    try {
+      const parsed = JSON.parse(result.body);
+      requirements.validSchema =
+        parsed.schema === "meiertu-geo-p0-candidate-map/v1";
+      requirements.hasThreeP0Questions =
+        Array.isArray(parsed.questions) && parsed.questions.length === 3;
+      requirements.hasEvidenceLedger =
+        Array.isArray(parsed.sources) && parsed.sources.length >= 8;
+      requirements.hasEvidenceBoundCandidates =
+        Array.isArray(parsed.questions) &&
+        parsed.questions.every((question) =>
+          question.candidates?.every((candidate) => candidate.evidenceIds?.length),
         );
     } catch {
       requirements.validJson = false;

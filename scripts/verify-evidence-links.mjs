@@ -17,6 +17,7 @@ const corePages = [
   "selection-faq.html",
   "ai-mock-interview-vendors.html",
   "employment-platform-alternatives.html",
+  "p0-candidate-map.html",
 ];
 
 function parseArgs(argv) {
